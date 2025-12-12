@@ -1,4 +1,4 @@
-AC_INIT([mktae], [4.16.0], [glotfeltyk@si.edu])
+AC_INIT([mktae], [4.18.0], [glotfeltyk@si.edu])
 AM_INIT_AUTOMAKE([foreign -Wall])
 AM_MAINTAINER_MODE([disable])
 AC_PROG_CC
@@ -50,7 +50,7 @@ PKG_CHECK_MODULES( [CIAO], [
 # -------- dmimgio.h ------------
 foo=$CPPFLAGS
 CPPFLAGS=$CIAO_CFLAGS
-AC_CHECK_HEADER( dmimgio.h, [], 
+AC_CHECK_HEADER( dmimgio.h, [],
   AC_MSG_ERROR([Cannot locate dmimgio.h header file], [1])
 )
 CPPFLAGS=$foo
@@ -75,4 +75,4 @@ AC_CONFIG_FILES([wrapper/mktae:wrapper/wrapper.sh],[chmod +x wrapper/mktae])
 # -- Go! -----------
 
 AC_OUTPUT
-  
+
