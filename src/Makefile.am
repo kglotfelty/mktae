@@ -8,14 +8,8 @@ binexe_PROGRAMS = $(tool)
 
 mktae_SOURCES = tdet.c mktae.h t_mktae.c
 mktae_CPPFLAGS = $(CIAO_CFLAGS)
-mktae_LDADD = $(CIAO_LIBS) 
-mktae_LINK = $(CXX) -o $@ -Wl,-rpath,$(prefix)/lib -Wl,-rpath,$(prefix)/ots/lib 
-
-# problems with libstdc++ and cxcparam on Linux :(
-if LINUX
-mktae_LDADD += -L$(prefix)/ots/lib -lstdc++
-endif
-
+mktae_LDADD = $(CIAO_LIBS)
+mktae_LINK = $(CXX) -o $@ -Wl,-rpath,$(prefix)/lib
 
 dist_param_DATA = $(tool).par
 #dist_ahelp_DATA = $(tool).xml

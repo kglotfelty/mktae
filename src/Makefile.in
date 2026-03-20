@@ -88,9 +88,6 @@ NORMAL_UNINSTALL = :
 PRE_UNINSTALL = :
 POST_UNINSTALL = :
 binexe_PROGRAMS = $(am__EXEEXT_1)
-
-# problems with libstdc++ and cxcparam on Linux :(
-@LINUX_TRUE@am__append_1 = -L$(prefix)/ots/lib -lstdc++
 subdir = src
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/configure.ac
@@ -107,7 +104,7 @@ PROGRAMS = $(binexe_PROGRAMS)
 am_mktae_OBJECTS = mktae-tdet.$(OBJEXT) mktae-t_mktae.$(OBJEXT)
 mktae_OBJECTS = $(am_mktae_OBJECTS)
 am__DEPENDENCIES_1 =
-mktae_DEPENDENCIES = $(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
+mktae_DEPENDENCIES = $(am__DEPENDENCIES_1)
 AM_V_P = $(am__v_P_@AM_V@)
 am__v_P_ = $(am__v_P_@AM_DEFAULT_V@)
 am__v_P_0 = false
@@ -302,8 +299,8 @@ paramdir = $(prefix)/param
 ahelpdir = $(prefix)/share/doc/xml
 mktae_SOURCES = tdet.c mktae.h t_mktae.c
 mktae_CPPFLAGS = $(CIAO_CFLAGS)
-mktae_LDADD = $(CIAO_LIBS) $(am__append_1)
-mktae_LINK = $(CXX) -o $@ -Wl,-rpath,$(prefix)/lib -Wl,-rpath,$(prefix)/ots/lib 
+mktae_LDADD = $(CIAO_LIBS)
+mktae_LINK = $(CXX) -o $@ -Wl,-rpath,$(prefix)/lib
 dist_param_DATA = $(tool).par
 all: all-am
 
